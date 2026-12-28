@@ -1,0 +1,33 @@
+# === ESP-IDF / CMake Build Artifacts ===
+build/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+managed_components/
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+
+# === Legacy AVR / CANDIP Build Artifacts ===
+*.lss
+*.eep
+*.sym
+
+# === KiCad (if storing PCB files in this repo) ===
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_pro.bak
+*.lck
+~*.lck
+*.dsn
+*.ses
+fp-info-cache
+
+# === IDE & OS Junk ===
+.vscode/
+.DS_Store
+Thumbs.db
+nul
