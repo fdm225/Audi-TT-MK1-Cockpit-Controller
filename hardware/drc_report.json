@@ -1,0 +1,190 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-14T11:51:09",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "audi can.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND_IN] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "55a2b03e-7370-4798-927e-ebf9b4a707c0"
+                },
+                {
+                    "description": "Zone [GND_IN] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "c09197b2-7717-4394-a1c5-e77582aea586"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND_IN] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "55a2b03e-7370-4798-927e-ebf9b4a707c0"
+                },
+                {
+                    "description": "Zone [GND_IN] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "55a2b03e-7370-4798-927e-ebf9b4a707c0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND_IN] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "55a2b03e-7370-4798-927e-ebf9b4a707c0"
+                },
+                {
+                    "description": "Zone [GND_IN] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "c09197b2-7717-4394-a1c5-e77582aea586"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND_IN] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "c09197b2-7717-4394-a1c5-e77582aea586"
+                },
+                {
+                    "description": "Zone [GND_IN] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 49.95
+                    },
+                    "uuid": "55a2b03e-7370-4798-927e-ebf9b4a707c0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint MH2",
+                    "pos": {
+                        "x": 180.5,
+                        "y": 54.5
+                    },
+                    "uuid": "70ad5af4-881f-4414-84eb-b3eadd1649e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint MH3",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 150.5
+                    },
+                    "uuid": "c145fd35-8d84-4ec5-a25f-37214f8b858d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint MH4",
+                    "pos": {
+                        "x": 180.5,
+                        "y": 150.5
+                    },
+                    "uuid": "db710734-ebf9-4cf6-aa66-1b53333ed576"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint MH1",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 54.5
+                    },
+                    "uuid": "f3d78903-b731-42cf-a396-7a992eed07b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}
