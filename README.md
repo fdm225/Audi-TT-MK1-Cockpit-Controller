@@ -1,0 +1,50 @@
+# Audi TT (8N) Cockpit Gateway (`tt_bsd_controller`)
+
+A custom ESP32-based automotive gateway for the Mk1 Audi TT (8N / PQ34) that bridges a 77 GHz Blind Spot Detection (BSD) radar system, dual steering-wheel haptic actuators, an Android head unit (TEYES), a smartphone companion app (BLE), and the factory Magneti Marelli M73 instrument cluster Driver Information System (FIS / ColorMFA) over 100 kbps Fault-Tolerant CAN.
+
+## Hardware Architecture
+- **MCU:** `ESP32-WROOM-32E-N4` running **ESP-IDF v5.4.1** (FreeRTOS dual-core)
+- **CAN Transceiver:** `NXP TJA1055T/3` (ISO 11898-3 Low-Speed Fault-Tolerant CAN at 100 kbps via ESP32 TWAI)
+- **Haptic Drivers:** Dual `TI DRV2605L` (185 Hz LRA steering-wheel actuators on independent I2C buses: `I2C_NUM_0` & `I2C_NUM_1`)
+- **Vehicle Inputs:** 7× isolated active-LOW optocoupler inputs (`TLP293-4` / `PC817` topology) for:
+  - Left & Right Turn Signals (12V)
+  - Reverse Gear (12V)
+  - Left & Right Yellow BSD Radar Indicators (5V switched-ground)
+  - Left & Right Red BSD Critical Radar Indicators (5V switched-ground)
+- **Power Supply:** Automotive-protected 12V-to-5V buck (`TPSM53602RDAR`, TVS `SMBJ18CA`, polyfuse) + 3.3V LDOs (`AMS1117-3.3`)
+- **Connectivity:**
+  - `UART2` (115200 baud) binary protocol link to TEYES Android head unit
+  - `USB-C` (`CH340C`) for flashing and local `UART0` debug logging
+  - `BLE` (NimBLE GATT) for companion app configuration, live diagnostics, and on-demand OTA trigger
+
+## Key Features
+- **Real-Time Haptic Engine (Core 1):** Independent NVS-backed haptic profiles (channel, waveform, intensity, repeat interval) for turn signals, forgotten-blinker reminders, yellow/red BSD alerts, reverse engagement, phone calls, and text messages. Automatically suppresses BSD/blinker haptics when Reverse is engaged.
+- **Audi TT 8N FIS Display Bridge (Core 1):**
+  - **Top Radio Zone (Area A):** Cyclic broadcast emulation (`0x439`, `0x660`–`0x664`, `0x261`, `0x263`) for track/media text with configurable truncation or marquee scrolling.
+  - **Center Navigation/Alert Zone (Area B):** 8N-specific `0x6C0` / `0x6C1` TP 1.6 protocol (`0x52` region claim, `0x57` write, `0x39` commit) for turn-by-turn navigation, custom text alerts, and collision warning graphics.
+  - Independent enable/disable toggles and auto-clear timeouts for both zones.
+- **Android Head Unit Protocol (`UART2`, Core 0):** Framed binary protocol (`[STX=0x02] [OPCODE] [LEN] [PAYLOAD...] [CRC8] [ETX=0x03]`) supporting media text, navigation symbols, center messages, FIS release, collision warnings, and haptic triggers.
+- **BLE Configuration & Diagnostics (Core 0):** Read/write settings to NVS, live health telemetry (I2C DRV2605L status, TWAI CAN state, optocoupler states, UART2 link heartbeat), and an on-demand hardware self-test routine.
+- **Dual-OTA Updates (Core 0):** On-demand Wi-Fi OTA update mode (`ota_0` / `ota_1` with automatic rollback validation); Wi-Fi remains disabled during normal driving.
+
+## Pinout Summary
+| Function | ESP32 Pin / Peripheral |
+| :--- | :--- |
+| Left Haptic (`DRV2605L`) | `I2C_NUM_0`: SDA `GPIO 21`, SCL `GPIO 22` |
+| Right Haptic (`DRV2605L`) | `I2C_NUM_1`: SDA `GPIO 18`, SCL `GPIO 19` |
+| Fault-Tolerant CAN (`TJA1055T/3`) | TWAI: TX `GPIO 14`, RX `GPIO 13` |
+| Head Unit Serial (`UART2`) | TX `GPIO 17`, RX `GPIO 16` |
+| Left / Right Turn Signal Inputs | `GPIO 25`, `GPIO 26` |
+| Reverse Gear Input | `GPIO 33` |
+| Left / Right Yellow BSD Inputs | `GPIO 27`, `GPIO 32` |
+| Left / Right Red BSD Inputs | `GPIO 4`, `GPIO 5` |
+
+## Repository Structure
+```text
+├── docs/              # Protocol references (AUDI_CAN_SPEC.md, DDP_TP16_PROTOCOL.md, etc.)
+├── firmware/          # ESP-IDF v5.4.1 project source & components
+├── hardware/          # KiCad schematic, PCB layout, and BOM (if included)
+├── legacy_candip/     # Initial ATmega162 + SJA1000 development board test code
+├── .gitignore
+├── LICENSE
+└── README.md
