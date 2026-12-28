@@ -1,0 +1,7 @@
+if(CMAKE_C_COMPILER_AR)
+    set(CMAKE_AR "${CMAKE_C_COMPILER_AR}" CACHE FILEPATH "Cross-compiler archiver" FORCE)
+endif()
+
+if(CMAKE_C_COMPILER_RANLIB)
+    set(CMAKE_RANLIB "${CMAKE_C_COMPILER_RANLIB}" CACHE FILEPATH "Cross-compiler ranlib" FORCE)
+endif()

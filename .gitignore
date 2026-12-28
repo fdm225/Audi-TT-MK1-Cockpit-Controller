@@ -31,3 +31,34 @@ fp-info-cache
 .DS_Store
 Thumbs.db
 nul
+
+# === OEM / Internal Reference Documents (Do Not Commit) ===
+inf_108_011219 (1).xls
+inf_108_011219_Symphony.dbc
+INF_236 (english).xls
+DataDisplayProtocol_DDP26032000.doc
+
+DDP_V1.40_D24072001.english.doc
+VW_CAN_Transport_1.6.1.english.doc
+can_vw.doc
+Telematik_Trace.docx
+DDP_Enhancements_Telematik.docx
+mZAB_Status_and_mNAV_Status.pdf
+CAN_TP_1.4_english.pdf
+DDP_V1.40_D24072001.pdf
+inf_108_011219 (English).pdf
+KOM_Last_V12a.pdf
+mZAB_Status_and_mNAV_Status.pdf
+TP2.0_1.1_german.pdf
+VW_CAN_Transport_1.6.1.pdf
+Funktionsnachlauf_ueber_CAN.pdf
+
+
+# === Wildcard Safety Nets ===
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.dbc
+*.pdf
+*.bak
