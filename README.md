@@ -1,20 +1,32 @@
 # Audi TT (8N) Cockpit Gateway (`tt_bsd_controller`)
 
-A custom ESP32-based automotive gateway for the Mk1 Audi TT (8N / PQ34) that bridges a 77 GHz Blind Spot Detection (BSD) radar system, dual steering-wheel haptic actuators, an Android head unit (TEYES), a smartphone companion app (BLE), and the factory Magneti Marelli M73 instrument cluster Driver Information System (FIS / ColorMFA) over 100 kbps Fault-Tolerant CAN.
+A custom ESP32-based automotive gateway (**Rev 2.2**) for the Mk1 Audi TT (8N / PQ34) that bridges a 77 GHz Blind Spot Detection (BSD) radar system, dual steering-wheel haptic actuators, an Android head unit (TEYES), a smartphone companion app (BLE), and the factory Magneti Marelli M73 instrument cluster Driver Information System (FIS / ColorMFA) over 100 kbps Fault-Tolerant CAN.
+
+## Hardware Documentation (Rev 2.2)
+
+- **Schematic (PDF):** [audi can-schematic.pdf](hardware/audi%20can-schematic.pdf)
+- **PCB Layout — Front (`F.Cu`):** [audi can-front.jpg](hardware/audi%20can-front.jpg)
+- **PCB Layout — Back (`B.Cu`):** [audi can-back.svg](hardware/audi%20can-back.svg)
+
+| Front Copper (`F.Cu`) | Back Copper (`B.Cu`) |
+| :---: | :---: |
+| ![PCB Front Layout](hardware/audi%20can-front.jpg) | ![PCB Back Layout](hardware/audi%20can-back.svg) |
 
 ## Hardware Architecture
 - **MCU:** `ESP32-WROOM-32E-N4` running **ESP-IDF v5.4.1** (FreeRTOS dual-core)
-- **CAN Transceiver:** `NXP TJA1055T/3` (ISO 11898-3 Low-Speed Fault-Tolerant CAN at 100 kbps via ESP32 TWAI)
-- **Haptic Drivers:** Dual `TI DRV2605L` (185 Hz LRA steering-wheel actuators on independent I2C buses: `I2C_NUM_0` & `I2C_NUM_1`)
-- **Vehicle Inputs:** 7× isolated active-LOW optocoupler inputs (`TLP293-4` / `PC817` topology) for:
+- **CAN Transceiver:** `NXP TJA1055T/3` (ISO 11898-3 Low-Speed Fault-Tolerant CAN at 100 kbps via ESP32 TWAI) with `PESD1CAN` ESD/TVS protection
+- **Main Harness Connector:** 18-pin `Molex Micro-Fit 3.0` (`J1`, `43045-1800`)
+- **Haptic Drivers:** Dual `TI DRV2605LDGSR` (185 Hz LRA steering-wheel actuators on independent I2C buses: `I2C_NUM_0` & `I2C_NUM_1`, powered by isolated `3V3_HAPTIC` rail)
+- **Vehicle Inputs:** 7× isolated active-LOW optocoupler inputs (`U9` / `U10` — `TLP293-4` topology) for:
   - Left & Right Turn Signals (12V)
   - Reverse Gear (12V)
   - Left & Right Yellow BSD Radar Indicators (5V switched-ground)
   - Left & Right Red BSD Critical Radar Indicators (5V switched-ground)
-- **Power Supply:** Automotive-protected 12V-to-5V buck (`TPSM53602RDAR`, TVS `SMBJ18CA`, polyfuse) + 3.3V LDOs (`AMS1117-3.3`)
+- **Ignition Sense (`ACC_SENSE`):** `GPIO 34` via `27 kΩ / 6.8 kΩ` voltage divider with `BAV99` clamp diode (`D14`)
+- **Power Supply:** Automotive-protected 12V-to-5V buck (`TPSM53602RDAR`, TVS `SMBJ18CA`, `500 mA` polyfuse, `SS34` reverse-polarity diodes) + dual isolated 3.3V LDOs (`AMS1117-3.3` for `3V3_ESP` and `3V3_HAPTIC`) with diagnostic power LEDs
 - **Connectivity:**
-  - `UART2` (115200 baud) binary protocol link to TEYES Android head unit
-  - `USB-C` (`CH340C`) for flashing and local `UART0` debug logging
+  - `UART2` (115200 baud) binary protocol link to TEYES Android head unit with `220 Ω` series resistors + `USBLC6-2SC6` ESD protection (`U12`)
+  - `USB-C` (`CH340C` + `USBLC6-2SC6` ESD + dual `MMBT3904` auto-reset) for flashing and local `UART0` debug logging
   - `BLE` (NimBLE GATT) for companion app configuration, live diagnostics, and on-demand OTA trigger
 
 ## Key Features
@@ -38,13 +50,17 @@ A custom ESP32-based automotive gateway for the Mk1 Audi TT (8N / PQ34) that bri
 | Reverse Gear Input | `GPIO 33` |
 | Left / Right Yellow BSD Inputs | `GPIO 27`, `GPIO 32` |
 | Left / Right Red BSD Inputs | `GPIO 4`, `GPIO 5` |
+| Ignition Sense (`ACC_SENSE`) | `GPIO 34` (input-only) |
 
 ## Repository Structure
 ```text
-├── docs/              # Protocol references (AUDI_CAN_SPEC.md, DDP_TP16_PROTOCOL.md, etc.)
-├── firmware/          # ESP-IDF v5.4.1 project source & components
-├── hardware/          # KiCad schematic, PCB layout, and BOM (if included)
-├── legacy_candip/     # Initial ATmega162 + SJA1000 development board test code
+├── docs/                                # Protocol references (AUDI_CAN_SPEC.md, DDP_TP16_PROTOCOL.md, etc.)
+├── firmware/                            # ESP-IDF v5.4.1 project source & components
+├── hardware/                            # KiCad project, BOM, schematic, and PCB layout renders
+│   ├── audi can-schematic.pdf           # Rev 2.2 full schematic export
+│   ├── audi can-front.jpg               # Rev 2.2 front copper (F.Cu) layout
+│   └── audi can-back.svg                # Rev 2.2 back copper (B.Cu) layout
+├── legacy_candip/                       # Initial ATmega162 + SJA1000 development board test code
 ├── .gitignore
 ├── LICENSE
 └── README.md
