@@ -4,12 +4,12 @@ A custom ESP32-based automotive gateway (**Rev 2.2**) for the Mk1 Audi TT (8N / 
 
 ## Progress & Live Vehicle Demos
 
-Both FIS display zones have been verified on a 2001 Audi TT Roadster (8N) with a Magneti Marelli M73 cluster and ColorMFA:
+Both FIS display zones have been verified on a 2001 Audi TT Roadster (8N) with a Magneti Marelli M73 cluster and ColorMFA, alongside the custom side-mirror BSD indicator halo test:
 
-| Top Radio Banner (Area A) | Full-Screen Navigation (Area B) |
-| :---: | :---: |
-| ![Top Radio Banner — AUDI TT / HELLO](images/hello_audi_tt.jpeg) | ![Full-Screen Navigation — 500 m Arrow & AUDI TT](images/Full_screen_navigation.jpeg) |
-| Cyclic broadcast (`0x439`, `0x660`–`0x664`, `0x261`, `0x263`) rendering `AUDI TT` (top-left) and `HELLO` (top-right) simultaneously. | 8N-specific `0x6C0` / `0x6C1` TP 1.6 session (`53 8A` fullscreen claim, `0x57` write, `0x39` commit) rendering distance, maneuver arrow tiles, and `AUDI TT`. |
+| Top Radio Banner (Area A) | Full-Screen Navigation (Area B) | Mirror BSD Indicator |
+| :---: | :---: | :---: |
+| ![Top Radio Banner — AUDI TT / HELLO](images/hello_audi_tt.jpeg) | ![Full-Screen Navigation — 500 m Arrow & AUDI TT](images/Full_screen_navigation.jpeg) | ![Side Mirror BSD Icon & Amber Halo](images/mirror_bsd_icon.jpeg) |
+| Cyclic broadcast (`0x439`, `0x660`–`0x664`, `0x261`, `0x263`) rendering `AUDI TT` (top-left) and `HELLO` (top-right) simultaneously. | 8N-specific `0x6C0` / `0x6C1` TP 1.6 session (`53 8A` fullscreen claim, `0x57` write, `0x39` commit) rendering distance, maneuver arrow tiles, and `AUDI TT`. | Dual-color (amber/red) BSD LED mounted behind the side-mirror blind-spot icon. |
 
 ## Hardware Documentation (Rev 2.2)
 
@@ -63,21 +63,4 @@ Both FIS display zones have been verified on a 2001 Audi TT Roadster (8N) with a
 | Reverse Gear Input | `GPIO 33` |
 | Left / Right Red BSD Inputs | `GPIO 27`, `GPIO 32` |
 | Left / Right Yellow BSD Inputs | `GPIO 5`, `GPIO 4` |
-| Ignition Sense (`ACC_SENSE`) | `GPIO 34` (input-only) |
-
-## Repository Structure
-```text
-├── docs/                                # Protocol references (AUDI_CAN_SPEC.md, DDP_TP16_PROTOCOL.md, etc.)
-├── firmware/                            # ESP-IDF v5.4.1 project source & components
-├── hardware/
-│   └── fabrication/                     # Rev 2.2 fabrication & rendered documentation
-│       ├── audi can.svg                 # Rev 2.2 full schematic (SVG)
-│       ├── audi can-front.svg           # Rev 2.2 front copper (F.Cu) layout
-│       └── audi can-back.svg            # Rev 2.2 back copper (B.Cu) layout
-├── images/                              # Live vehicle progress & test photos
-│   ├── hello_audi_tt.jpeg                # Top radio banner demo (Area A)
-│   └── Full_screen_navigation.jpeg      # Full-screen navigation demo (Area B)
-├── legacy_candip/                       # Initial ATmega162 + SJA1000 development board test code
-├── .gitignore
-├── LICENSE
-└── README.md
+| Ignition Sense (`ACC_SENSE`) | `GPIO
