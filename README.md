@@ -8,7 +8,7 @@ Both FIS display zones have been verified on a 2001 Audi TT Roadster (8N) with a
 
 | Top Radio Banner (Area A) | Full-Screen Navigation (Area B) |
 | :---: | :---: |
-| ![Top Radio Banner — AUDI TT / HELLO](images/hello_audi_tt.jpg) | ![Full-Screen Navigation — 500 m Arrow & AUDI TT](images/Full_screen_navigation.jpeg) |
+| ![Top Radio Banner — AUDI TT / HELLO](images/hello_audi_tt.jpeg) | ![Full-Screen Navigation — 500 m Arrow & AUDI TT](images/Full_screen_navigation.jpeg) |
 | Cyclic broadcast (`0x439`, `0x660`–`0x664`, `0x261`, `0x263`) rendering `AUDI TT` (top-left) and `HELLO` (top-right) simultaneously. | 8N-specific `0x6C0` / `0x6C1` TP 1.6 session (`53 8A` fullscreen claim, `0x57` write, `0x39` commit) rendering distance, maneuver arrow tiles, and `AUDI TT`. |
 
 ## Hardware Documentation (Rev 2.2)
@@ -75,7 +75,7 @@ Both FIS display zones have been verified on a 2001 Audi TT Roadster (8N) with a
 │       ├── audi can-front.svg           # Rev 2.2 front copper (F.Cu) layout
 │       └── audi can-back.svg            # Rev 2.2 back copper (B.Cu) layout
 ├── images/                              # Live vehicle progress & test photos
-│   ├── hello_audi_tt.jpg                # Top radio banner demo (Area A)
+│   ├── hello_audi_tt.jpeg                # Top radio banner demo (Area A)
 │   └── Full_screen_navigation.jpeg      # Full-screen navigation demo (Area B)
 ├── legacy_candip/                       # Initial ATmega162 + SJA1000 development board test code
 ├── .gitignore
